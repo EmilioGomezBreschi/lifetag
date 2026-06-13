@@ -1,0 +1,63 @@
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Lifetag</title>
+
+  <desc id="desc">
+    Corazón morado con una figura humana al centro.
+  </desc>
+
+  <defs>
+    <linearGradient
+      id="lifetagGradient"
+      x1="10"
+      y1="8"
+      x2="54"
+      y2="56"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#7C3AED" />
+      <stop offset="1" stop-color="#4C1D95" />
+    </linearGradient>
+  </defs>
+
+  <path
+    d="
+      M32 55
+      C27 49 10 37 10 23
+      C10 14.2 16.6 8 24.4 8
+      C28.2 8 31 9.8 32 12
+      C33 9.8 35.8 8 39.6 8
+      C47.4 8 54 14.2 54 23
+      C54 37 37 49 32 55Z
+    "
+    fill="none"
+    stroke="url(#lifetagGradient)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <circle
+    cx="32"
+    cy="25"
+    r="5.2"
+    fill="url(#lifetagGradient)"
+  />
+
+  <path
+    d="
+      M22.5 31.5
+      C24.5 40 39.5 40 41.5 31.5
+    "
+    fill="none"
+    stroke="url(#lifetagGradient)"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+</svg>
+
