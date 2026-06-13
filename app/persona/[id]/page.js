@@ -11,6 +11,20 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("es-MX", { dateStyle: "long" }).format(date);
 }
 
+function calculateAgeByYear(value) {
+  if (!value) return "No especificada";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "No especificada";
+
+  const birthYear = date.getFullYear();
+  const currentYear = new Date().getFullYear();
+  const age = currentYear - birthYear;
+
+  if (age < 0) return "No especificada";
+  return `${age} anios`;
+}
+
 function displayText(value) {
   if (value === null || value === undefined) return "No especificado";
   if (typeof value !== "string") return String(value);
@@ -144,6 +158,7 @@ export default async function PersonaPage({ params }) {
               <ItemRow label="Nombre completo" value={displayText(persona.nombre_completo)} />
               <ItemRow label="Nombre preferido" value={displayText(persona.nombre_preferido)} />
               <ItemRow label="Fecha de nacimiento" value={formatDate(persona.fecha_nacimiento)} />
+              <ItemRow label="Edad" value={calculateAgeByYear(persona.fecha_nacimiento)} />
               <ItemRow label="Sexo al nacer" value={displayText(persona.sexo_al_nacer)} />
               <ItemRow label="Tipo de sangre" value={displayText(persona.tipo_sangre)} />
               <ItemRow
