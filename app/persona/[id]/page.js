@@ -23,6 +23,33 @@ function displayBool(value) {
   return value ? "Si" : "No";
 }
 
+function phoneHref(value) {
+  if (value === null || value === undefined) return null;
+
+  const raw = typeof value === "string" ? value.trim() : String(value).trim();
+  if (!raw) return null;
+
+  const cleaned = raw.replace(/[^+\d]/g, "");
+  if (!cleaned || cleaned === "+") return null;
+
+  return cleaned;
+}
+
+function PhoneValue({ value }) {
+  const hrefPhone = phoneHref(value);
+
+  if (!hrefPhone) return displayText(value);
+
+  return (
+    <a
+      href={`tel:${hrefPhone}`}
+      className="text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800"
+    >
+      {displayText(value)}
+    </a>
+  );
+}
+
 function hasSomeValue(values) {
   return values.some((value) => {
     if (value === null || value === undefined) return false;
@@ -125,6 +152,55 @@ export default async function PersonaPage({ params }) {
                 value={formatDate(persona.fecha_registro_peso)}
               />
             </div>
+          </Section>
+
+          <Section title="Contactos de emergencia">
+            {contactosOrdenados.length > 0 ? (
+              <div className="space-y-3">
+                {contactosOrdenados.map((contacto, index) => (
+                  <article
+                    key={`contacto-${index}`}
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                  >
+                    <p className="font-medium text-slate-900">Contacto {index + 1}</p>
+                    <div className="mt-2 space-y-2">
+                      <ItemRow
+                        label="Nombre completo"
+                        value={displayText(contacto?.nombre_completo)}
+                      />
+                      <ItemRow label="Parentesco" value={displayText(contacto?.parentesco)} />
+                      <ItemRow
+                        label="Telefono principal"
+                        value={<PhoneValue value={contacto?.telefono_principal} />}
+                      />
+                      <ItemRow
+                        label="Telefono alternativo"
+                        value={<PhoneValue value={contacto?.telefono_alternativo} />}
+                      />
+                      <ItemRow label="Correo" value={displayText(contacto?.correo)} />
+                      <ItemRow
+                        label="Prioridad"
+                        value={
+                          contacto?.prioridad === null || contacto?.prioridad === undefined
+                            ? "No especificada"
+                            : String(contacto.prioridad)
+                        }
+                      />
+                      <ItemRow
+                        label="Tiene WhatsApp"
+                        value={displayBool(contacto?.tiene_whatsapp)}
+                      />
+                      <ItemRow
+                        label="Es tutor legal"
+                        value={displayBool(contacto?.tutor_legal)}
+                      />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-slate-600">Sin contactos de emergencia.</p>
+            )}
           </Section>
 
           <Section title="Alergias">
@@ -283,54 +359,7 @@ export default async function PersonaPage({ params }) {
             )}
           </Section>
 
-          <Section title="Contactos de emergencia">
-            {contactosOrdenados.length > 0 ? (
-              <div className="space-y-3">
-                {contactosOrdenados.map((contacto, index) => (
-                  <article
-                    key={`contacto-${index}`}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-4"
-                  >
-                    <p className="font-medium text-slate-900">Contacto {index + 1}</p>
-                    <div className="mt-2 space-y-2">
-                      <ItemRow
-                        label="Nombre completo"
-                        value={displayText(contacto?.nombre_completo)}
-                      />
-                      <ItemRow label="Parentesco" value={displayText(contacto?.parentesco)} />
-                      <ItemRow
-                        label="Telefono principal"
-                        value={displayText(contacto?.telefono_principal)}
-                      />
-                      <ItemRow
-                        label="Telefono alternativo"
-                        value={displayText(contacto?.telefono_alternativo)}
-                      />
-                      <ItemRow label="Correo" value={displayText(contacto?.correo)} />
-                      <ItemRow
-                        label="Prioridad"
-                        value={
-                          contacto?.prioridad === null || contacto?.prioridad === undefined
-                            ? "No especificada"
-                            : String(contacto.prioridad)
-                        }
-                      />
-                      <ItemRow
-                        label="Tiene WhatsApp"
-                        value={displayBool(contacto?.tiene_whatsapp)}
-                      />
-                      <ItemRow
-                        label="Es tutor legal"
-                        value={displayBool(contacto?.tutor_legal)}
-                      />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-slate-600">Sin contactos de emergencia.</p>
-            )}
-          </Section>
+
 
           <Section title="Afiliacion medica">
             <div className="space-y-3">
