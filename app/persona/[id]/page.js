@@ -43,8 +43,23 @@ function PhoneValue({ value }) {
   return (
     <a
       href={`tel:${hrefPhone}`}
-      className="text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800"
+      className="inline-flex items-center gap-2 text-base font-bold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800 sm:text-lg"
     >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        className="h-5 w-5"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M2.25 4.5A2.25 2.25 0 0 1 4.5 2.25h4.158c1.036 0 1.935.709 2.176 1.717l.663 2.758a2.25 2.25 0 0 1-.94 2.44l-1.47.98a16.519 16.519 0 0 0 4.768 4.768l.98-1.47a2.25 2.25 0 0 1 2.44-.94l2.758.663a2.25 2.25 0 0 1 1.717 2.176V19.5a2.25 2.25 0 0 1-2.25 2.25H18C9.854 21.75 2.25 14.146 2.25 6V4.5Z"
+        />
+      </svg>
       {displayText(value)}
     </a>
   );
@@ -351,7 +366,7 @@ export default async function PersonaPage({ params }) {
               <div className="space-y-3">
                 <ItemRow label="Nombre completo" value={displayText(tutor.nombre_completo)} />
                 <ItemRow label="Parentesco" value={displayText(tutor.parentesco)} />
-                <ItemRow label="Telefono" value={displayText(tutor.telefono)} />
+                <ItemRow label="Telefono" value={<PhoneValue value={tutor.telefono} />} />
                 <ItemRow label="Tutor legal" value={displayBool(tutor.tutor_legal)} />
               </div>
             ) : (
@@ -374,7 +389,7 @@ export default async function PersonaPage({ params }) {
               />
               <ItemRow
                 label="Telefono del medico"
-                value={displayText(afiliacion.telefono_medico)}
+                value={<PhoneValue value={afiliacion.telefono_medico} />}
               />
               <ItemRow label="NSS" value={displayText(afiliacion.nss)} />
               <ItemRow label="Aseguradora" value={displayText(afiliacion.aseguradora)} />
