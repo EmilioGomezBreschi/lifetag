@@ -30,16 +30,16 @@ export default function HomePage() {
         <section className="rounded-3xl border border-white/70 bg-white/80 p-7 shadow-xl shadow-slate-200 backdrop-blur-md sm:p-10">
           <div className="inline-flex items-center gap-3 rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-700">
             <span className="inline-block h-2 w-2 rounded-full bg-cyan-500" />
-            Seguridad medica inmediata
+            Seguridad médica inmediata
           </div>
 
           <h1 className="mt-5 text-balance text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            Tu historial medico listo para emergencias.
+            Tu historial médico listo para emergencias.
           </h1>
 
           <p className="mt-5 max-w-2xl text-pretty text-base text-slate-600 sm:text-lg">
-            Crea un perfil de usuario con datos clinicos clave, contactos de emergencia y
-            codigo QR para acceso rapido cuando cada segundo importa.
+            Crea un perfil de usuario con datos clínicos clave, contactos de emergencia y
+            código QR para acceso rápido cuando cada segundo importa.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -66,8 +66,8 @@ export default function HomePage() {
 
           <ul className="mt-8 space-y-3">
             <Bullet>Contactos prioritarios con llamada directa desde el perfil.</Bullet>
-            <Bullet>Informacion de alergias, medicamentos y padecimientos en un solo lugar.</Bullet>
-            <Bullet>Generacion de QR para identificacion medica rapida.</Bullet>
+            <Bullet>Información de alergias, medicamentos y padecimientos en un solo lugar.</Bullet>
+            <Bullet>Generación de QR para identificación médica rápida.</Bullet>
           </ul>
         </section>
 
@@ -85,15 +85,15 @@ export default function HomePage() {
           <div className="mt-7 grid gap-4">
             <div className="rounded-2xl border border-cyan-100 bg-cyan-50/70 p-4">
               <p className="text-sm font-semibold text-slate-900">Paso 1</p>
-              <p className="mt-1 text-sm text-slate-600">Captura informacion medica del usuario.</p>
+              <p className="mt-1 text-sm text-slate-600">Captura información médica del usuario.</p>
             </div>
             <div className="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
               <p className="text-sm font-semibold text-slate-900">Paso 2</p>
-              <p className="mt-1 text-sm text-slate-600">Guarda el perfil y genera su codigo QR.</p>
+              <p className="mt-1 text-sm text-slate-600">Guarda el perfil y genera su código QR.</p>
             </div>
             <div className="rounded-2xl border border-sky-100 bg-sky-50/70 p-4">
               <p className="text-sm font-semibold text-slate-900">Paso 3</p>
-              <p className="mt-1 text-sm text-slate-600">Comparte el QR para acceso rapido en emergencia.</p>
+              <p className="mt-1 text-sm text-slate-600">Comparte el QR para acceso rápido en emergencia.</p>
             </div>
           </div>
 
