@@ -1,6 +1,7 @@
 // app/persona/[id]/page.js
 import { getMongoClient } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
+import AgeValue from "./AgeValue";
 
 function formatDate(value) {
   if (!value) return "No especificada";
@@ -9,20 +10,6 @@ function formatDate(value) {
   if (Number.isNaN(date.getTime())) return "No especificada";
 
   return new Intl.DateTimeFormat("es-MX", { dateStyle: "long" }).format(date);
-}
-
-function calculateAgeByYear(value) {
-  if (!value) return "No especificada";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "No especificada";
-
-  const birthYear = date.getFullYear();
-  const currentYear = new Date().getFullYear();
-  const age = currentYear - birthYear;
-
-  if (age < 0) return "No especificada";
-  return `${age} anios`;
 }
 
 function displayText(value) {
@@ -34,7 +21,7 @@ function displayText(value) {
 }
 
 function displayBool(value) {
-  return value ? "Si" : "No";
+  return value ? "Sí" : "No";
 }
 
 function phoneHref(value) {
@@ -153,12 +140,12 @@ export default async function PersonaPage({ params }) {
             <p className="mt-1 text-slate-600">{displayText(persona.nombre_completo)}</p>
           </header>
 
-          <Section title="Identificacion">
+          <Section title="Identificación">
             <div className="space-y-3">
               <ItemRow label="Nombre completo" value={displayText(persona.nombre_completo)} />
               <ItemRow label="Nombre preferido" value={displayText(persona.nombre_preferido)} />
               <ItemRow label="Fecha de nacimiento" value={formatDate(persona.fecha_nacimiento)} />
-              <ItemRow label="Edad" value={calculateAgeByYear(persona.fecha_nacimiento)} />
+              <ItemRow label="Edad" value={<AgeValue birthDate={persona.fecha_nacimiento} />} />
               <ItemRow label="Sexo al nacer" value={displayText(persona.sexo_al_nacer)} />
               <ItemRow label="Tipo de sangre" value={displayText(persona.tipo_sangre)} />
               <ItemRow
@@ -200,11 +187,11 @@ export default async function PersonaPage({ params }) {
                       />
                       <ItemRow label="Parentesco" value={displayText(contacto?.parentesco)} />
                       <ItemRow
-                        label="Telefono principal"
+                        label="Teléfono principal"
                         value={<PhoneValue value={contacto?.telefono_principal} />}
                       />
                       <ItemRow
-                        label="Telefono alternativo"
+                        label="Teléfono alternativo"
                         value={<PhoneValue value={contacto?.telefono_alternativo} />}
                       />
                       <ItemRow label="Correo" value={displayText(contacto?.correo)} />
@@ -244,7 +231,7 @@ export default async function PersonaPage({ params }) {
                     <p className="font-medium text-slate-900">Alergia {index + 1}</p>
                     <div className="mt-2 space-y-2">
                       <ItemRow label="Sustancia" value={displayText(alergia?.sustancia)} />
-                      <ItemRow label="Reaccion" value={displayText(alergia?.reaccion)} />
+                      <ItemRow label="Reacción" value={displayText(alergia?.reaccion)} />
                       <ItemRow label="Severidad" value={displayText(alergia?.severidad)} />
                     </div>
                   </article>
@@ -267,7 +254,7 @@ export default async function PersonaPage({ params }) {
                     <div className="mt-2 space-y-2">
                       <ItemRow label="Nombre" value={displayText(padecimiento?.nombre)} />
                       <ItemRow
-                        label="Descripcion"
+                        label="Descripción"
                         value={displayText(padecimiento?.descripcion)}
                       />
                     </div>
@@ -308,7 +295,7 @@ export default async function PersonaPage({ params }) {
             )}
           </Section>
 
-          <Section title="Dispositivos medicos">
+          <Section title="Dispositivos médicos">
             {Array.isArray(persona.dispositivos_medicos) &&
               persona.dispositivos_medicos.length > 0 ? (
               <div className="space-y-3">
@@ -321,11 +308,11 @@ export default async function PersonaPage({ params }) {
                     <div className="mt-2 space-y-2">
                       <ItemRow label="Nombre" value={displayText(dispositivo?.nombre)} />
                       <ItemRow
-                        label="Descripcion"
+                        label="Descripción"
                         value={displayText(dispositivo?.descripcion)}
                       />
                       <ItemRow
-                        label="Fecha de colocacion"
+                        label="Fecha de colocación"
                         value={formatDate(dispositivo?.fecha_colocacion)}
                       />
                     </div>
@@ -337,7 +324,7 @@ export default async function PersonaPage({ params }) {
             )}
           </Section>
 
-          <Section title="Cirugias importantes">
+          <Section title="Cirugías importantes">
             {Array.isArray(persona.cirugias_importantes) &&
               persona.cirugias_importantes.length > 0 ? (
               <div className="space-y-3">
@@ -346,7 +333,7 @@ export default async function PersonaPage({ params }) {
                     key={`cirugia-${index}`}
                     className="rounded-xl border border-slate-200 bg-slate-50 p-4"
                   >
-                    <p className="font-medium text-slate-900">Cirugia {index + 1}</p>
+                    <p className="font-medium text-slate-900">Cirugía {index + 1}</p>
                     <div className="mt-2 space-y-2">
                       <ItemRow label="Nombre" value={displayText(cirugia?.nombre)} />
                       <ItemRow label="Fecha" value={formatDate(cirugia?.fecha)} />
@@ -359,18 +346,18 @@ export default async function PersonaPage({ params }) {
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-600">Sin cirugias registradas.</p>
+                <p className="text-sm text-slate-600">Sin cirugías registradas.</p>
             )}
           </Section>
 
-          <Section title="Indicaciones y comunicacion">
+          <Section title="Indicaciones y comunicación">
             <div className="space-y-3">
               <ItemRow
                 label="Instrucciones de emergencia"
                 value={displayText(persona.instrucciones_emergencia)}
               />
               <ItemRow
-                label="Necesidades de comunicacion"
+                label="Necesidades de comunicación"
                 value={displayText(persona.necesidades_comunicacion)}
               />
             </div>
@@ -381,7 +368,7 @@ export default async function PersonaPage({ params }) {
               <div className="space-y-3">
                 <ItemRow label="Nombre completo" value={displayText(tutor.nombre_completo)} />
                 <ItemRow label="Parentesco" value={displayText(tutor.parentesco)} />
-                <ItemRow label="Telefono" value={<PhoneValue value={tutor.telefono} />} />
+                <ItemRow label="Teléfono" value={<PhoneValue value={tutor.telefono} />} />
                 <ItemRow label="Tutor legal" value={displayBool(tutor.tutor_legal)} />
               </div>
             ) : (
@@ -391,34 +378,34 @@ export default async function PersonaPage({ params }) {
 
 
 
-          <Section title="Afiliacion medica">
+          <Section title="Afiliación médica">
             <div className="space-y-3">
-              <ItemRow label="Institucion" value={displayText(afiliacion.institucion)} />
+              <ItemRow label="Institución" value={displayText(afiliacion.institucion)} />
               <ItemRow
-                label="Clinica habitual"
+                label="Clínica habitual"
                 value={displayText(afiliacion.clinica_habitual)}
               />
               <ItemRow
-                label="Medico tratante"
+                label="Médico tratante"
                 value={displayText(afiliacion.medico_tratante)}
               />
               <ItemRow
-                label="Telefono del medico"
+                label="Teléfono del médico"
                 value={<PhoneValue value={afiliacion.telefono_medico} />}
               />
               <ItemRow label="NSS" value={displayText(afiliacion.nss)} />
               <ItemRow label="Aseguradora" value={displayText(afiliacion.aseguradora)} />
               <ItemRow
-                label="Numero de poliza"
+                label="Número de póliza"
                 value={displayText(afiliacion.numero_poliza)}
               />
             </div>
           </Section>
 
-          <Section title="Informacion adicional">
+          <Section title="Información adicional">
             <div className="space-y-3">
               <ItemRow
-                label="Senas particulares"
+                label="Señas particulares"
                 value={displayText(persona.senias_particulares)}
               />
               <ItemRow
@@ -428,7 +415,7 @@ export default async function PersonaPage({ params }) {
               <ItemRow label="Registro activo" value={displayBool(persona.activo)} />
               <ItemRow label="Creado en" value={formatDate(persona.creado_en)} />
               <ItemRow
-                label="Ultima actualizacion"
+                label="Última actualización"
                 value={formatDate(persona.actualizado_en)}
               />
             </div>
@@ -444,7 +431,7 @@ export default async function PersonaPage({ params }) {
         <div className="mx-auto max-w-4xl rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
           <p className="font-bold text-red-700">Error al conectar con MongoDB.</p>
           <p className="mt-2 text-sm text-red-600">
-            Revisa tu conexion, DNS o cadena de conexion de MongoDB Atlas.
+            Revisa tu conexión, DNS o cadena de conexión de MongoDB Atlas.
           </p>
         </div>
       </main>
